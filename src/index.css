@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+@config '../tailwind.config.js';
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color: #1a1a1a;
+  background-color: #f7f5f0;
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --surface: #ffffff;
+  --muted: rgba(0, 0, 0, 0.55);
+  --border: rgba(0, 0, 0, 0.1);
+  --result: #f7f5f0;
+}
+
+.dark {
+  color: #f3f1ea;
+  background-color: #121212;
+  --surface: #1c1c1c;
+  --muted: rgba(243, 241, 234, 0.55);
+  --border: rgba(255, 255, 255, 0.12);
+  --result: #242424;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: inherit;
+  color: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  background:
+    radial-gradient(circle at top left, rgba(255, 204, 0, 0.12), transparent 40%),
+    var(--tw-gradient-from, inherit);
+  background-color: #f7f5f0;
+}
+
+.dark .app-shell {
+  background:
+    radial-gradient(circle at top left, rgba(255, 204, 0, 0.08), transparent 35%),
+    #121212;
+}
+
+.app-header {
+  border-bottom: 1px solid rgba(255, 204, 0, 0.35);
+  background: #1a1a1a;
+}
+
+.panel {
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1.25rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+@media (min-width: 640px) {
+  .panel {
+    padding: 1.5rem;
+  }
+}
+
+.panel-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.panel-desc {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.field {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: inherit;
+  outline: none;
+}
+
+.field:focus {
+  border-color: #ffcc00;
+}
+
+.result-box {
+  border-radius: 0.5rem;
+  background: var(--result);
+  padding: 0.75rem;
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

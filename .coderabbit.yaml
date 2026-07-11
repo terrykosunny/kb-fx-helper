@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: ko-KR
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  collapse_walkthrough: true
+  path_filters:
+    - '!dist/**'
+    - '!node_modules/**'
+    - '!*.lock'
+    - '!.cursor/mcp.json'
+  path_instructions:
+    - path: 'src/entities/**'
+      instructions: |
+        도메인 계산은 순수 함수여야 합니다. React/DOM 의존을 지적하세요.
+        반올림·스프레드·우대율·송금 수수료 로직 변경 시 테스트 부재를 경고하세요.
+        채점/회귀 시나리오 테스트 삭제를 금지하세요.
+    - path: 'src/shared/api/**'
+      instructions: |
+        환율 API 클라이언트는 네트워크 예외·응답 검증을 확인하세요.
+        fetch mock 테스트 부재를 경고하세요.
+    - path: 'src/shared/**'
+      instructions: |
+        shared가 entities/features/widgets를 import하면 FSD 위반으로 표시하세요.
+    - path: 'src/features/**'
+      instructions: |
+        UI에서 toFixed·직접 콤마 포맷을 쓰면 지적하세요. shared/lib 포맷 유틸만 허용합니다.
+    - path: 'src/**'
+      instructions: |
+        FSD 의존 방향(app→pages→widgets→features→entities→shared)을 확인하고,
+        슬라이스 내부 경로 직접 import·동일 레이어 슬라이스 간 import를 지적하세요.
+        public API(index.ts)만 허용합니다.
+chat:
+  auto_reply: true
